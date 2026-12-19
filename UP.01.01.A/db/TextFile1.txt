@@ -1,0 +1,436 @@
+﻿USE [master]
+GO
+--CREATE DATABASE [Obuvi]
+--GO
+ALTER DATABASE [Obuvi] SET ANSI_NULL_DEFAULT OFF 
+GO
+ALTER DATABASE [Obuvi] SET ANSI_NULLS OFF 
+GO
+ALTER DATABASE [Obuvi] SET ANSI_PADDING OFF 
+GO
+ALTER DATABASE [Obuvi] SET ANSI_WARNINGS OFF 
+GO
+ALTER DATABASE [Obuvi] SET ARITHABORT OFF 
+GO
+ALTER DATABASE [Obuvi] SET AUTO_CLOSE OFF 
+GO
+ALTER DATABASE [Obuvi] SET AUTO_SHRINK OFF 
+GO
+ALTER DATABASE [Obuvi] SET AUTO_UPDATE_STATISTICS ON 
+GO
+ALTER DATABASE [Obuvi] SET CURSOR_CLOSE_ON_COMMIT OFF 
+GO
+ALTER DATABASE [Obuvi] SET CURSOR_DEFAULT  GLOBAL 
+GO
+ALTER DATABASE [Obuvi] SET CONCAT_NULL_YIELDS_NULL OFF 
+GO
+ALTER DATABASE [Obuvi] SET NUMERIC_ROUNDABORT OFF 
+GO
+ALTER DATABASE [Obuvi] SET QUOTED_IDENTIFIER OFF 
+GO
+ALTER DATABASE [Obuvi] SET RECURSIVE_TRIGGERS OFF 
+GO
+ALTER DATABASE [Obuvi] SET  DISABLE_BROKER 
+GO
+ALTER DATABASE [Obuvi] SET AUTO_UPDATE_STATISTICS_ASYNC OFF 
+GO
+ALTER DATABASE [Obuvi] SET DATE_CORRELATION_OPTIMIZATION OFF 
+GO
+ALTER DATABASE [Obuvi] SET TRUSTWORTHY OFF 
+GO
+ALTER DATABASE [Obuvi] SET ALLOW_SNAPSHOT_ISOLATION OFF 
+GO
+ALTER DATABASE [Obuvi] SET PARAMETERIZATION SIMPLE 
+GO
+ALTER DATABASE [Obuvi] SET READ_COMMITTED_SNAPSHOT OFF 
+GO
+ALTER DATABASE [Obuvi] SET HONOR_BROKER_PRIORITY OFF 
+GO
+ALTER DATABASE [Obuvi] SET RECOVERY SIMPLE 
+GO
+ALTER DATABASE [Obuvi] SET  MULTI_USER 
+GO
+ALTER DATABASE [Obuvi] SET PAGE_VERIFY CHECKSUM  
+GO
+ALTER DATABASE [Obuvi] SET DB_CHAINING OFF 
+GO
+ALTER DATABASE [Obuvi] SET FILESTREAM( NON_TRANSACTED_ACCESS = OFF ) 
+GO
+ALTER DATABASE [Obuvi] SET TARGET_RECOVERY_TIME = 60 SECONDS 
+GO
+ALTER DATABASE [Obuvi] SET DELAYED_DURABILITY = DISABLED 
+GO
+ALTER DATABASE [Obuvi] SET ACCELERATED_DATABASE_RECOVERY = OFF  
+GO
+ALTER DATABASE [Obuvi] SET QUERY_STORE = OFF
+GO
+USE [Obuvi]
+GO
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Manufactures](
+	[ID] [int] IDENTITY(1,1) NOT NULL,
+	[Name] [nvarchar](255) NOT NULL,
+ CONSTRAINT [PK_Manufactures] PRIMARY KEY CLUSTERED ([ID] ASC)
+) ON [PRIMARY]
+GO
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Orders](
+	[ID] [int] IDENTITY(1,1) NOT NULL,
+	[DateOrder] [datetime] NOT NULL,
+	[DateDelivery] [datetime] NOT NULL,
+	[PunktVidachiID] [int] NOT NULL,
+	[UserID] [int] NOT NULL,
+	[Code] [int] NOT NULL,
+	[OrderStatusID] [int] NOT NULL,
+	[Articl] [nvarchar](255) NULL,
+	[PickupPoint] [nvarchar](255) NULL,
+ CONSTRAINT [PK_Orders] PRIMARY KEY CLUSTERED ([ID] ASC)
+) ON [PRIMARY]
+GO
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[OrderProducts](
+	[ID] [int] IDENTITY(1,1) NOT NULL,
+	[OrderID] [int] NOT NULL,
+	[ProductID] [int] NOT NULL,
+	[Quantity] [int] NOT NULL,
+ CONSTRAINT [PK_OrderProducts] PRIMARY KEY CLUSTERED ([ID] ASC)
+) ON [PRIMARY]
+GO
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[OrderStatus](
+	[ID] [int] IDENTITY(1,1) NOT NULL,
+	[StatusName] [nvarchar](255) NOT NULL,
+ CONSTRAINT [PK_OrderStatus] PRIMARY KEY CLUSTERED ([ID] ASC)
+) ON [PRIMARY]
+GO
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Product](
+	[ID] [int] IDENTITY(1,1) NOT NULL,
+	[Articl] [nvarchar](255) NOT NULL,
+	[Name] [nvarchar](255) NOT NULL,
+	[UnitMeasurement ] [nvarchar](255) NOT NULL,
+	[Price] [int] NOT NULL,
+	[SuplierID] [int] NOT NULL,
+	[ManufactureID] [int] NOT NULL,
+	[CategoryID] [int] NOT NULL,
+	[Discount] [int] NOT NULL,
+	[QuantityStocke] [int] NOT NULL,
+	[Description] [nvarchar](255) NOT NULL,
+	[CoverPath] [nvarchar](255) NULL,
+ CONSTRAINT [PK_Product] PRIMARY KEY CLUSTERED ([ID] ASC)
+) ON [PRIMARY]
+GO
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[ProductCategory](
+	[ID] [int] IDENTITY(1,1) NOT NULL,
+	[Name] [nvarchar](255) NOT NULL,
+ CONSTRAINT [PK_ProductCategory] PRIMARY KEY CLUSTERED ([ID] ASC)
+) ON [PRIMARY]
+GO
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[PunktVidachi](
+	[ID] [int] IDENTITY(1,1) NOT NULL,
+	[Index] [float] NOT NULL,
+	[City] [nvarchar](255) NOT NULL,
+	[street] [nvarchar](255) NOT NULL,
+	[build] [int] NULL,
+ CONSTRAINT [PK_PunktVidachi] PRIMARY KEY CLUSTERED ([ID] ASC)
+) ON [PRIMARY]
+GO
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Roles](
+	[ID] [int] IDENTITY(1,1) NOT NULL,
+	[RoleName] [nvarchar](255) NOT NULL,
+ CONSTRAINT [PK_Roles] PRIMARY KEY CLUSTERED ([ID] ASC)
+) ON [PRIMARY]
+GO
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Suplier](
+	[ID] [int] IDENTITY(1,1) NOT NULL,
+	[Name] [nvarchar](255) NOT NULL,
+ CONSTRAINT [PK_Suplier] PRIMARY KEY CLUSTERED ([ID] ASC)
+) ON [PRIMARY]
+GO
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[User](
+	[ID] [int] IDENTITY(1,1) NOT NULL,
+	[RoleID] [int] NOT NULL,
+	[Famil] [nvarchar](255) NOT NULL,
+	[Name] [nvarchar](255) NOT NULL,
+	[Otchestvo] [nvarchar](255) NOT NULL,
+	[Login] [nvarchar](255) NOT NULL,
+	[Password] [nvarchar](255) NOT NULL,
+ CONSTRAINT [PK_User] PRIMARY KEY CLUSTERED ([ID] ASC)
+) ON [PRIMARY]
+GO
+
+-- Данные Manufactures
+SET IDENTITY_INSERT [dbo].[Manufactures] ON 
+INSERT [dbo].[Manufactures] ([ID], [Name]) VALUES (1, N'Kari')
+INSERT [dbo].[Manufactures] ([ID], [Name]) VALUES (2, N'Marco Tozzi')
+INSERT [dbo].[Manufactures] ([ID], [Name]) VALUES (3, N'Рос')
+INSERT [dbo].[Manufactures] ([ID], [Name]) VALUES (4, N'Rieker')
+INSERT [dbo].[Manufactures] ([ID], [Name]) VALUES (5, N'Alessio Nesca')
+INSERT [dbo].[Manufactures] ([ID], [Name]) VALUES (6, N'CROSBY')
+SET IDENTITY_INSERT [dbo].[Manufactures] OFF
+GO
+
+-- Данные Orders
+SET IDENTITY_INSERT [dbo].[Orders] ON 
+INSERT [dbo].[Orders] ([ID], [DateOrder], [DateDelivery], [PunktVidachiID], [UserID], [Code], [OrderStatusID], [Articl], [PickupPoint]) VALUES (1, CAST(N'2025-02-27T00:00:00.000' AS DateTime), CAST(N'2025-04-20T00:00:00.000' AS DateTime), 1, 4, 901, 1, N'А112Т4', N'г. Лесной, ул. Вишневая, 32')
+INSERT [dbo].[Orders] ([ID], [DateOrder], [DateDelivery], [PunktVidachiID], [UserID], [Code], [OrderStatusID], [Articl], [PickupPoint]) VALUES (2, CAST(N'2022-09-28T00:00:00.000' AS DateTime), CAST(N'2025-04-21T00:00:00.000' AS DateTime), 11, 1, 902, 1, N'F635R4', N'г. Лесной, ул. Северная, 13')
+INSERT [dbo].[Orders] ([ID], [DateOrder], [DateDelivery], [PunktVidachiID], [UserID], [Code], [OrderStatusID], [Articl], [PickupPoint]) VALUES (3, CAST(N'2025-03-21T00:00:00.000' AS DateTime), CAST(N'2025-04-22T00:00:00.000' AS DateTime), 2, 2, 903, 1, N'H782T5', N'г. Лесной, ул. Подгорная, 8')
+INSERT [dbo].[Orders] ([ID], [DateOrder], [DateDelivery], [PunktVidachiID], [UserID], [Code], [OrderStatusID], [Articl], [PickupPoint]) VALUES (4, CAST(N'2025-02-20T00:00:00.000' AS DateTime), CAST(N'2025-04-23T00:00:00.000' AS DateTime), 11, 3, 904, 1, N'G783F5', N'г. Лесной, ул. Северная, 13')
+INSERT [dbo].[Orders] ([ID], [DateOrder], [DateDelivery], [PunktVidachiID], [UserID], [Code], [OrderStatusID], [Articl], [PickupPoint]) VALUES (5, CAST(N'2025-03-17T00:00:00.000' AS DateTime), CAST(N'2025-04-24T00:00:00.000' AS DateTime), 2, 4, 905, 1, N'J384T6', N'г. Лесной, ул. Подгорная, 8')
+INSERT [dbo].[Orders] ([ID], [DateOrder], [DateDelivery], [PunktVidachiID], [UserID], [Code], [OrderStatusID], [Articl], [PickupPoint]) VALUES (6, CAST(N'2025-03-01T00:00:00.000' AS DateTime), CAST(N'2025-04-25T00:00:00.000' AS DateTime), 15, 1, 906, 1, N'D572U8', N'г. Лесной, ул. Садовая, 22')
+INSERT [dbo].[Orders] ([ID], [DateOrder], [DateDelivery], [PunktVidachiID], [UserID], [Code], [OrderStatusID], [Articl], [PickupPoint]) VALUES (7, CAST(N'2025-02-28T00:00:00.000' AS DateTime), CAST(N'2025-04-26T00:00:00.000' AS DateTime), 3, 2, 907, 1, N'F572H7', N'г. Лесной, ул. Шоссейная, 24')
+INSERT [dbo].[Orders] ([ID], [DateOrder], [DateDelivery], [PunktVidachiID], [UserID], [Code], [OrderStatusID], [Articl], [PickupPoint]) VALUES (8, CAST(N'2025-03-31T00:00:00.000' AS DateTime), CAST(N'2025-04-27T00:00:00.000' AS DateTime), 19, 3, 908, 2, N'D329H3', N'г. Лесной, ул. 8 Марта')
+INSERT [dbo].[Orders] ([ID], [DateOrder], [DateDelivery], [PunktVidachiID], [UserID], [Code], [OrderStatusID], [Articl], [PickupPoint]) VALUES (9, CAST(N'2025-04-02T00:00:00.000' AS DateTime), CAST(N'2025-04-28T00:00:00.000' AS DateTime), 5, 4, 909, 2, N'B320R5', N'г. Лесной, ул. Маяковского, 47')
+INSERT [dbo].[Orders] ([ID], [DateOrder], [DateDelivery], [PunktVidachiID], [UserID], [Code], [OrderStatusID], [Articl], [PickupPoint]) VALUES (10, CAST(N'2025-04-03T00:00:00.000' AS DateTime), CAST(N'2025-04-29T00:00:00.000' AS DateTime), 19, 4, 910, 2, N'G432E4', N'г. Лесной, ул. 8 Марта')
+SET IDENTITY_INSERT [dbo].[Orders] OFF
+GO
+
+-- Данные OrderProducts
+SET IDENTITY_INSERT [dbo].[OrderProducts] ON 
+INSERT [dbo].[OrderProducts] ([ID], [OrderID], [ProductID], [Quantity]) VALUES (1, 1, 1, 2)
+INSERT [dbo].[OrderProducts] ([ID], [OrderID], [ProductID], [Quantity]) VALUES (2, 3, 3, 1)
+INSERT [dbo].[OrderProducts] ([ID], [OrderID], [ProductID], [Quantity]) VALUES (3, 5, 5, 10)
+INSERT [dbo].[OrderProducts] ([ID], [OrderID], [ProductID], [Quantity]) VALUES (4, 7, 7, 5)
+INSERT [dbo].[OrderProducts] ([ID], [OrderID], [ProductID], [Quantity]) VALUES (5, 1, 1, 2)
+INSERT [dbo].[OrderProducts] ([ID], [OrderID], [ProductID], [Quantity]) VALUES (6, 3, 3, 1)
+INSERT [dbo].[OrderProducts] ([ID], [OrderID], [ProductID], [Quantity]) VALUES (7, 5, 5, 10)
+INSERT [dbo].[OrderProducts] ([ID], [OrderID], [ProductID], [Quantity]) VALUES (8, 7, 7, 5)
+INSERT [dbo].[OrderProducts] ([ID], [OrderID], [ProductID], [Quantity]) VALUES (9, 9, 9, 5)
+INSERT [dbo].[OrderProducts] ([ID], [OrderID], [ProductID], [Quantity]) VALUES (10, 10, 11, 5)
+INSERT [dbo].[OrderProducts] ([ID], [OrderID], [ProductID], [Quantity]) VALUES (11, 2, 2, 2)
+INSERT [dbo].[OrderProducts] ([ID], [OrderID], [ProductID], [Quantity]) VALUES (12, 4, 4, 1)
+INSERT [dbo].[OrderProducts] ([ID], [OrderID], [ProductID], [Quantity]) VALUES (13, 6, 6, 10)
+INSERT [dbo].[OrderProducts] ([ID], [OrderID], [ProductID], [Quantity]) VALUES (14, 8, 8, 4)
+INSERT [dbo].[OrderProducts] ([ID], [OrderID], [ProductID], [Quantity]) VALUES (15, 2, 2, 2)
+INSERT [dbo].[OrderProducts] ([ID], [OrderID], [ProductID], [Quantity]) VALUES (16, 4, 4, 1)
+INSERT [dbo].[OrderProducts] ([ID], [OrderID], [ProductID], [Quantity]) VALUES (17, 6, 6, 10)
+INSERT [dbo].[OrderProducts] ([ID], [OrderID], [ProductID], [Quantity]) VALUES (18, 8, 8, 4)
+INSERT [dbo].[OrderProducts] ([ID], [OrderID], [ProductID], [Quantity]) VALUES (19, 10, 10, 1)
+INSERT [dbo].[OrderProducts] ([ID], [OrderID], [ProductID], [Quantity]) VALUES (20, 10, 12, 5)
+SET IDENTITY_INSERT [dbo].[OrderProducts] OFF
+GO
+
+-- Данные OrderStatus
+SET IDENTITY_INSERT [dbo].[OrderStatus] ON 
+INSERT [dbo].[OrderStatus] ([ID], [StatusName]) VALUES (1, N'Завершен')
+INSERT [dbo].[OrderStatus] ([ID], [StatusName]) VALUES (2, N'Новый ')
+SET IDENTITY_INSERT [dbo].[OrderStatus] OFF
+GO
+
+-- Данные Product
+SET IDENTITY_INSERT [dbo].[Product] ON 
+INSERT [dbo].[Product] ([ID], [Articl], [Name], [UnitMeasurement ], [Price], [SuplierID], [ManufactureID], [CategoryID], [Discount], [QuantityStocke], [Description], [CoverPath]) VALUES (1, N'А112Т4', N'Ботинки', N'шт.', 4990, 1, 1, 1, 3, 6, N'Женские Ботинки демисезонные kari', N'1.jpg')
+INSERT [dbo].[Product] ([ID], [Articl], [Name], [UnitMeasurement ], [Price], [SuplierID], [ManufactureID], [CategoryID], [Discount], [QuantityStocke], [Description], [CoverPath]) VALUES (2, N'F635R4', N'Ботинки', N'шт.', 3244, 2, 2, 1, 2, 13, N'Ботинки Marco Tozzi женские демисезонные, размер 39, цвет бежевый', N'2.jpg')
+INSERT [dbo].[Product] ([ID], [Articl], [Name], [UnitMeasurement ], [Price], [SuplierID], [ManufactureID], [CategoryID], [Discount], [QuantityStocke], [Description], [CoverPath]) VALUES (3, N'H782T5', N'Туфли', N'шт.', 4499, 1, 1, 2, 4, 5, N'Туфли kari мужские классика MYZ21AW-450A, размер 43, цвет: черный', N'3.jpg')
+INSERT [dbo].[Product] ([ID], [Articl], [Name], [UnitMeasurement ], [Price], [SuplierID], [ManufactureID], [CategoryID], [Discount], [QuantityStocke], [Description], [CoverPath]) VALUES (4, N'G783F5', N'Ботинки', N'шт.', 5900, 1, 3, 2, 2, 8, N'Мужские ботинки Рос-Обувь кожаные с натуральным мехом', N'4.jpg')
+INSERT [dbo].[Product] ([ID], [Articl], [Name], [UnitMeasurement ], [Price], [SuplierID], [ManufactureID], [CategoryID], [Discount], [QuantityStocke], [Description], [CoverPath]) VALUES (5, N'J384T6', N'Ботинки', N'шт.', 3800, 2, 4, 2, 2, 16, N'B3430/14 Полуботинки мужские Rieker', N'5.jpg')
+INSERT [dbo].[Product] ([ID], [Articl], [Name], [UnitMeasurement ], [Price], [SuplierID], [ManufactureID], [CategoryID], [Discount], [QuantityStocke], [Description], [CoverPath]) VALUES (6, N'D572U8', N'Кроссовки', N'шт.', 4100, 2, 3, 2, 3, 6, N'129615-4 Кроссовки мужские', N'6.jpg')
+INSERT [dbo].[Product] ([ID], [Articl], [Name], [UnitMeasurement ], [Price], [SuplierID], [ManufactureID], [CategoryID], [Discount], [QuantityStocke], [Description], [CoverPath]) VALUES (7, N'F572H7', N'Туфли', N'шт.', 2700, 1, 2, 1, 2, 14, N'Туфли Marco Tozzi женские летние, размер 39, цвет черный', N'7.jpg')
+INSERT [dbo].[Product] ([ID], [Articl], [Name], [UnitMeasurement ], [Price], [SuplierID], [ManufactureID], [CategoryID], [Discount], [QuantityStocke], [Description], [CoverPath]) VALUES (8, N'D329H3', N'Полуботинки', N'шт.', 1890, 2, 5, 1, 4, 4, N'Полуботинки Alessio Nesca женские 3-30797-47, размер 37, цвет: бордовый', N'8.jpg')
+INSERT [dbo].[Product] ([ID], [Articl], [Name], [UnitMeasurement ], [Price], [SuplierID], [ManufactureID], [CategoryID], [Discount], [QuantityStocke], [Description], [CoverPath]) VALUES (9, N'B320R5', N'Туфли', N'шт.', 4300, 1, 4, 1, 2, 6, N'Туфли Rieker женские демисезонные, размер 41, цвет коричневый', N'9.jpg')
+INSERT [dbo].[Product] ([ID], [Articl], [Name], [UnitMeasurement ], [Price], [SuplierID], [ManufactureID], [CategoryID], [Discount], [QuantityStocke], [Description], [CoverPath]) VALUES (10, N'G432E4', N'Туфли', N'шт.', 2800, 1, 1, 1, 3, 15, N'Туфли kari женские TR-YR-413017, размер 37, цвет: черный', N'10.jpg')
+INSERT [dbo].[Product] ([ID], [Articl], [Name], [UnitMeasurement ], [Price], [SuplierID], [ManufactureID], [CategoryID], [Discount], [QuantityStocke], [Description], [CoverPath]) VALUES (11, N'S213E3', N'Полуботинки', N'шт.', 2156, 2, 6, 2, 3, 6, N'407700/01-01 Полуботинки мужские CROSBY', NULL)
+INSERT [dbo].[Product] ([ID], [Articl], [Name], [UnitMeasurement ], [Price], [SuplierID], [ManufactureID], [CategoryID], [Discount], [QuantityStocke], [Description], [CoverPath]) VALUES (12, N'E482R4', N'Полуботинки', N'шт.', 1800, 1, 1, 1, 2, 14, N'Полуботинки kari женские MYZ20S-149, размер 41, цвет: черный', NULL)
+INSERT [dbo].[Product] ([ID], [Articl], [Name], [UnitMeasurement ], [Price], [SuplierID], [ManufactureID], [CategoryID], [Discount], [QuantityStocke], [Description], [CoverPath]) VALUES (13, N'S634B5', N'Кеды', N'шт.', 5500, 2, 6, 2, 3, 0, N'Кеды Caprice мужские демисезонные, размер 42, цвет черный', NULL)
+INSERT [dbo].[Product] ([ID], [Articl], [Name], [UnitMeasurement ], [Price], [SuplierID], [ManufactureID], [CategoryID], [Discount], [QuantityStocke], [Description], [CoverPath]) VALUES (14, N'K345R4', N'Полуботинки', N'шт.', 2100, 2, 6, 2, 2, 3, N'407700/01-02 Полуботинки мужские CROSBY', NULL)
+INSERT [dbo].[Product] ([ID], [Articl], [Name], [UnitMeasurement ], [Price], [SuplierID], [ManufactureID], [CategoryID], [Discount], [QuantityStocke], [Description], [CoverPath]) VALUES (15, N'O754F4', N'Туфли', N'шт.', 5400, 2, 4, 1, 4, 18, N'Туфли женские демисезонные Rieker артикул 55073-68/37', NULL)
+INSERT [dbo].[Product] ([ID], [Articl], [Name], [UnitMeasurement ], [Price], [SuplierID], [ManufactureID], [CategoryID], [Discount], [QuantityStocke], [Description], [CoverPath]) VALUES (16, N'G531F4', N'Ботинки', N'шт.', 6600, 1, 1, 1, 12, 9, N'Ботинки женские зимние ROMER арт. 893167-01 Черный', NULL)
+INSERT [dbo].[Product] ([ID], [Articl], [Name], [UnitMeasurement ], [Price], [SuplierID], [ManufactureID], [CategoryID], [Discount], [QuantityStocke], [Description], [CoverPath]) VALUES (17, N'J542F5', N'Тапочки', N'шт.', 500, 1, 1, 2, 13, 0, N'Тапочки мужские Арт.70701-55-67син р.41', NULL)
+INSERT [dbo].[Product] ([ID], [Articl], [Name], [UnitMeasurement ], [Price], [SuplierID], [ManufactureID], [CategoryID], [Discount], [QuantityStocke], [Description], [CoverPath]) VALUES (18, N'B431R5', N'Ботинки', N'шт.', 2700, 2, 4, 2, 2, 5, N'Мужские кожаные ботинки/мужские ботинки', NULL)
+INSERT [dbo].[Product] ([ID], [Articl], [Name], [UnitMeasurement ], [Price], [SuplierID], [ManufactureID], [CategoryID], [Discount], [QuantityStocke], [Description], [CoverPath]) VALUES (19, N'P764G4', N'Туфли', N'шт.', 6800, 1, 6, 1, 15, 15, N'Туфли женские, ARGO, размер 38', NULL)
+INSERT [dbo].[Product] ([ID], [Articl], [Name], [UnitMeasurement ], [Price], [SuplierID], [ManufactureID], [CategoryID], [Discount], [QuantityStocke], [Description], [CoverPath]) VALUES (20, N'C436G5', N'Ботинки', N'шт.', 10200, 1, 5, 1, 15, 9, N'Ботинки женские, ARGO, размер 40', NULL)
+INSERT [dbo].[Product] ([ID], [Articl], [Name], [UnitMeasurement ], [Price], [SuplierID], [ManufactureID], [CategoryID], [Discount], [QuantityStocke], [Description], [CoverPath]) VALUES (21, N'F427R5', N'Ботинки', N'шт.', 11800, 2, 4, 1, 15, 11, N'Ботинки на молнии с декоративной пряжкой FRAU', NULL)
+INSERT [dbo].[Product] ([ID], [Articl], [Name], [UnitMeasurement ], [Price], [SuplierID], [ManufactureID], [CategoryID], [Discount], [QuantityStocke], [Description], [CoverPath]) VALUES (22, N'N457T5', N'Полуботинки', N'шт.', 4600, 1, 6, 1, 3, 13, N'Полуботинки Ботинки черные зимние, мех', NULL)
+INSERT [dbo].[Product] ([ID], [Articl], [Name], [UnitMeasurement ], [Price], [SuplierID], [ManufactureID], [CategoryID], [Discount], [QuantityStocke], [Description], [CoverPath]) VALUES (23, N'D364R4', N'Туфли', N'шт.', 12400, 1, 1, 1, 16, 5, N'Туфли Luiza Belly женские Kate-lazo черные из натуральной замши', NULL)
+INSERT [dbo].[Product] ([ID], [Articl], [Name], [UnitMeasurement ], [Price], [SuplierID], [ManufactureID], [CategoryID], [Discount], [QuantityStocke], [Description], [CoverPath]) VALUES (24, N'S326R5', N'Тапочки', N'шт.', 9900, 2, 6, 2, 17, 15, N'Мужские кожаные тапочки "Профиль С.Дали" ', NULL)
+INSERT [dbo].[Product] ([ID], [Articl], [Name], [UnitMeasurement ], [Price], [SuplierID], [ManufactureID], [CategoryID], [Discount], [QuantityStocke], [Description], [CoverPath]) VALUES (25, N'L754R4', N'Полуботинки', N'шт.', 1700, 1, 1, 1, 2, 7, N'Полуботинки kari женские WB2020SS-26, размер 38, цвет: черный', NULL)
+INSERT [dbo].[Product] ([ID], [Articl], [Name], [UnitMeasurement ], [Price], [SuplierID], [ManufactureID], [CategoryID], [Discount], [QuantityStocke], [Description], [CoverPath]) VALUES (26, N'M542T5', N'Кроссовки', N'шт.', 2800, 2, 4, 2, 18, 3, N'Кроссовки мужские TOFA', NULL)
+INSERT [dbo].[Product] ([ID], [Articl], [Name], [UnitMeasurement ], [Price], [SuplierID], [ManufactureID], [CategoryID], [Discount], [QuantityStocke], [Description], [CoverPath]) VALUES (27, N'D268G5', N'Туфли', N'шт.', 4399, 2, 4, 1, 3, 12, N'Туфли Rieker женские демисезонные, размер 36, цвет коричневый', NULL)
+INSERT [dbo].[Product] ([ID], [Articl], [Name], [UnitMeasurement ], [Price], [SuplierID], [ManufactureID], [CategoryID], [Discount], [QuantityStocke], [Description], [CoverPath]) VALUES (28, N'T324F5', N'Сапоги', N'шт.', 4699, 1, 6, 1, 2, 5, N'Сапоги замша Цвет: синий', NULL)
+INSERT [dbo].[Product] ([ID], [Articl], [Name], [UnitMeasurement ], [Price], [SuplierID], [ManufactureID], [CategoryID], [Discount], [QuantityStocke], [Description], [CoverPath]) VALUES (29, N'K358H6', N'Тапочки', N'шт.', 599, 1, 4, 2, 20, 2, N'Тапочки мужские син р.41', NULL)
+INSERT [dbo].[Product] ([ID], [Articl], [Name], [UnitMeasurement ], [Price], [SuplierID], [ManufactureID], [CategoryID], [Discount], [QuantityStocke], [Description], [CoverPath]) VALUES (30, N'H535R5', N'Ботинки', N'шт.', 2300, 2, 4, 1, 2, 7, N'Женские Ботинки демисезонные', NULL)
+SET IDENTITY_INSERT [dbo].[Product] OFF
+GO
+
+-- Данные ProductCategory
+SET IDENTITY_INSERT [dbo].[ProductCategory] ON 
+INSERT [dbo].[ProductCategory] ([ID], [Name]) VALUES (1, N'Женская обувь')
+INSERT [dbo].[ProductCategory] ([ID], [Name]) VALUES (2, N'Мужская обувь')
+SET IDENTITY_INSERT [dbo].[ProductCategory] OFF
+GO
+
+-- Данные PunktVidachi
+SET IDENTITY_INSERT [dbo].[PunktVidachi] ON 
+INSERT [dbo].[PunktVidachi] ([ID], [Index], [City], [street], [build]) VALUES (1, 420151, N' г. Лесной', N' ул. Вишневая', 32)
+INSERT [dbo].[PunktVidachi] ([ID], [Index], [City], [street], [build]) VALUES (2, 125061, N' г. Лесной', N' ул. Подгорная', 8)
+INSERT [dbo].[PunktVidachi] ([ID], [Index], [City], [street], [build]) VALUES (3, 630370, N' г. Лесной', N' ул. Шоссейная', 24)
+INSERT [dbo].[PunktVidachi] ([ID], [Index], [City], [street], [build]) VALUES (4, 400562, N' г. Лесной', N' ул. Зеленая', 32)
+INSERT [dbo].[PunktVidachi] ([ID], [Index], [City], [street], [build]) VALUES (5, 614510, N' г. Лесной', N' ул. Маяковского', 47)
+INSERT [dbo].[PunktVidachi] ([ID], [Index], [City], [street], [build]) VALUES (6, 410542, N' г. Лесной', N' ул. Светлая', 46)
+INSERT [dbo].[PunktVidachi] ([ID], [Index], [City], [street], [build]) VALUES (7, 620839, N' г. Лесной', N' ул. Цветочная', 8)
+INSERT [dbo].[PunktVidachi] ([ID], [Index], [City], [street], [build]) VALUES (8, 443890, N' г. Лесной', N' ул. Коммунистическая', 1)
+INSERT [dbo].[PunktVidachi] ([ID], [Index], [City], [street], [build]) VALUES (9, 603379, N' г. Лесной', N' ул. Спортивная', 46)
+INSERT [dbo].[PunktVidachi] ([ID], [Index], [City], [street], [build]) VALUES (10, 603721, N' г. Лесной', N' ул. Гоголя', 41)
+INSERT [dbo].[PunktVidachi] ([ID], [Index], [City], [street], [build]) VALUES (11, 410172, N' г. Лесной', N' ул. Северная', 13)
+INSERT [dbo].[PunktVidachi] ([ID], [Index], [City], [street], [build]) VALUES (12, 614611, N' г. Лесной', N' ул. Молодежная', 50)
+INSERT [dbo].[PunktVidachi] ([ID], [Index], [City], [street], [build]) VALUES (13, 454311, N' г.Лесной', N' ул. Новая', 19)
+INSERT [dbo].[PunktVidachi] ([ID], [Index], [City], [street], [build]) VALUES (14, 660007, N' г.Лесной', N' ул. Октябрьская', 19)
+INSERT [dbo].[PunktVidachi] ([ID], [Index], [City], [street], [build]) VALUES (15, 603036, N' г. Лесной', N' ул. Садовая', 22)
+INSERT [dbo].[PunktVidachi] ([ID], [Index], [City], [street], [build]) VALUES (16, 394060, N' г.Лесной', N' ул. Фрунзе', 43)
+INSERT [dbo].[PunktVidachi] ([ID], [Index], [City], [street], [build]) VALUES (17, 410661, N' г. Лесной', N' ул. Школьная', 50)
+INSERT [dbo].[PunktVidachi] ([ID], [Index], [City], [street], [build]) VALUES (18, 625590, N' г. Лесной', N' ул. Коммунистическая', 20)
+INSERT [dbo].[PunktVidachi] ([ID], [Index], [City], [street], [build]) VALUES (19, 625683, N' г. Лесной', N' ул. 8 Марта', NULL)
+INSERT [dbo].[PunktVidachi] ([ID], [Index], [City], [street], [build]) VALUES (20, 450983, N' г.Лесной', N' ул. Комсомольская', 26)
+INSERT [dbo].[PunktVidachi] ([ID], [Index], [City], [street], [build]) VALUES (21, 394782, N' г. Лесной', N' ул. Чехова', 3)
+INSERT [dbo].[PunktVidachi] ([ID], [Index], [City], [street], [build]) VALUES (22, 603002, N' г. Лесной', N' ул. Дзержинского', 28)
+INSERT [dbo].[PunktVidachi] ([ID], [Index], [City], [street], [build]) VALUES (23, 450558, N' г. Лесной', N' ул. Набережная', 30)
+INSERT [dbo].[PunktVidachi] ([ID], [Index], [City], [street], [build]) VALUES (24, 344288, N' г. Лесной', N' ул. Чехова', 1)
+INSERT [dbo].[PunktVidachi] ([ID], [Index], [City], [street], [build]) VALUES (25, 614164, N' г.Лесной', N'  ул. Степная', 30)
+INSERT [dbo].[PunktVidachi] ([ID], [Index], [City], [street], [build]) VALUES (26, 394242, N' г. Лесной', N' ул. Коммунистическая', 43)
+INSERT [dbo].[PunktVidachi] ([ID], [Index], [City], [street], [build]) VALUES (27, 660540, N' г. Лесной', N' ул. Солнечная', 25)
+INSERT [dbo].[PunktVidachi] ([ID], [Index], [City], [street], [build]) VALUES (28, 125837, N' г. Лесной', N' ул. Шоссейная', 40)
+INSERT [dbo].[PunktVidachi] ([ID], [Index], [City], [street], [build]) VALUES (29, 125703, N' г. Лесной', N' ул. Партизанская', 49)
+INSERT [dbo].[PunktVidachi] ([ID], [Index], [City], [street], [build]) VALUES (30, 625283, N' г. Лесной', N' ул. Победы', 46)
+INSERT [dbo].[PunktVidachi] ([ID], [Index], [City], [street], [build]) VALUES (31, 614753, N' г. Лесной', N' ул. Полевая', 35)
+INSERT [dbo].[PunktVidachi] ([ID], [Index], [City], [street], [build]) VALUES (32, 426030, N' г. Лесной', N' ул. Маяковского', 44)
+INSERT [dbo].[PunktVidachi] ([ID], [Index], [City], [street], [build]) VALUES (33, 450375, N' г. Лесной', N' ул. Клубная', 44)
+INSERT [dbo].[PunktVidachi] ([ID], [Index], [City], [street], [build]) VALUES (34, 625560, N' г. Лесной', N' ул. Некрасова', 12)
+INSERT [dbo].[PunktVidachi] ([ID], [Index], [City], [street], [build]) VALUES (35, 630201, N' г. Лесной', N' ул. Комсомольская', 17)
+INSERT [dbo].[PunktVidachi] ([ID], [Index], [City], [street], [build]) VALUES (36, 190949, N' г. Лесной', N' ул. Мичурина', 26)
+SET IDENTITY_INSERT [dbo].[PunktVidachi] OFF
+GO
+
+-- Данные Roles
+SET IDENTITY_INSERT [dbo].[Roles] ON 
+INSERT [dbo].[Roles] ([ID], [RoleName]) VALUES (1, N'Администратор')
+INSERT [dbo].[Roles] ([ID], [RoleName]) VALUES (2, N'Менеджер')
+INSERT [dbo].[Roles] ([ID], [RoleName]) VALUES (3, N'Авторизированный клиент')
+SET IDENTITY_INSERT [dbo].[Roles] OFF
+GO
+
+-- Данные Suplier
+SET IDENTITY_INSERT [dbo].[Suplier] ON 
+INSERT [dbo].[Suplier] ([ID], [Name]) VALUES (1, N'Kari')
+INSERT [dbo].[Suplier] ([ID], [Name]) VALUES (2, N'Обувь для вас')
+SET IDENTITY_INSERT [dbo].[Suplier] OFF
+GO
+
+-- Данные User
+SET IDENTITY_INSERT [dbo].[User] ON 
+INSERT [dbo].[User] ([ID], [RoleID], [Famil], [Name], [Otchestvo], [Login], [Password]) VALUES (1, 1, N'Никифорова', N'Весения', N'Николаевна', N'94d5ous@gmail.com', N'uzWC67')
+INSERT [dbo].[User] ([ID], [RoleID], [Famil], [Name], [Otchestvo], [Login], [Password]) VALUES (2, 1, N'Сазонов', N'Руслан', N'Германович', N'uth4iz@mail.com', N'2L6KZG')
+INSERT [dbo].[User] ([ID], [RoleID], [Famil], [Name], [Otchestvo], [Login], [Password]) VALUES (3, 1, N'Одинцов', N'Серафим', N'Артёмович', N'yzls62@outlook.com', N'JlFRCZ')
+INSERT [dbo].[User] ([ID], [RoleID], [Famil], [Name], [Otchestvo], [Login], [Password]) VALUES (4, 2, N'Степанов', N'Михаил', N'Артёмович', N'1diph5e@tutanota.com', N'8ntwUp')
+INSERT [dbo].[User] ([ID], [RoleID], [Famil], [Name], [Otchestvo], [Login], [Password]) VALUES (5, 2, N'Ворсин', N'Петр', N'Евгеньевич', N'tjde7c@yahoo.com', N'YOyhfR')
+INSERT [dbo].[User] ([ID], [RoleID], [Famil], [Name], [Otchestvo], [Login], [Password]) VALUES (6, 2, N'Старикова', N'Елена', N'Павловна', N'wpmrc3do@tutanota.com', N'RSbvHv')
+INSERT [dbo].[User] ([ID], [RoleID], [Famil], [Name], [Otchestvo], [Login], [Password]) VALUES (7, 3, N'Михайлюк', N'Анна', N'Вячеславовна', N'5d4zbu@tutanota.com', N'rwVDh9')
+INSERT [dbo].[User] ([ID], [RoleID], [Famil], [Name], [Otchestvo], [Login], [Password]) VALUES (8, 3, N'Ситдикова', N'Елена', N'Анатольевна', N'ptec8ym@yahoo.com', N'LdNyos')
+INSERT [dbo].[User] ([ID], [RoleID], [Famil], [Name], [Otchestvo], [Login], [Password]) VALUES (9, 3, N'Ворсин', N'Петр', N'Евгеньевич', N'1qz4kw@mail.com', N'gynQMT')
+INSERT [dbo].[User] ([ID], [RoleID], [Famil], [Name], [Otchestvo], [Login], [Password]) VALUES (10, 3, N'Старикова', N'Елена', N'Павловна', N'4np6se@mail.com', N'AtnDjr')
+SET IDENTITY_INSERT [dbo].[User] OFF
+GO
+
+-- Внешние ключи
+ALTER TABLE [dbo].[Orders] WITH CHECK ADD CONSTRAINT [FK_Orders_OrderStatus] FOREIGN KEY([OrderStatusID])
+REFERENCES [dbo].[OrderStatus] ([ID])
+GO
+ALTER TABLE [dbo].[Orders] CHECK CONSTRAINT [FK_Orders_OrderStatus]
+GO
+
+ALTER TABLE [dbo].[Orders] WITH CHECK ADD CONSTRAINT [FK_Orders_PunktVidachi] FOREIGN KEY([PunktVidachiID])
+REFERENCES [dbo].[PunktVidachi] ([ID])
+GO
+ALTER TABLE [dbo].[Orders] CHECK CONSTRAINT [FK_Orders_PunktVidachi]
+GO
+
+ALTER TABLE [dbo].[Orders] WITH CHECK ADD CONSTRAINT [FK_Orders_User] FOREIGN KEY([UserID])
+REFERENCES [dbo].[User] ([ID])
+GO
+ALTER TABLE [dbo].[Orders] CHECK CONSTRAINT [FK_Orders_User]
+GO
+
+ALTER TABLE [dbo].[OrderProducts] WITH CHECK ADD CONSTRAINT [FK_OrderProducts_Orders] FOREIGN KEY([OrderID])
+REFERENCES [dbo].[Orders] ([ID])
+GO
+ALTER TABLE [dbo].[OrderProducts] CHECK CONSTRAINT [FK_OrderProducts_Orders]
+GO
+
+ALTER TABLE [dbo].[OrderProducts] WITH CHECK ADD CONSTRAINT [FK_OrderProducts_Product] FOREIGN KEY([ProductID])
+REFERENCES [dbo].[Product] ([ID])
+GO
+ALTER TABLE [dbo].[OrderProducts] CHECK CONSTRAINT [FK_OrderProducts_Product]
+GO
+
+ALTER TABLE [dbo].[Product] WITH CHECK ADD CONSTRAINT [FK_Product_Manufactures] FOREIGN KEY([ManufactureID])
+REFERENCES [dbo].[Manufactures] ([ID])
+GO
+ALTER TABLE [dbo].[Product] CHECK CONSTRAINT [FK_Product_Manufactures]
+GO
+
+ALTER TABLE [dbo].[Product] WITH CHECK ADD CONSTRAINT [FK_Product_ProductCategory] FOREIGN KEY([CategoryID])
+REFERENCES [dbo].[ProductCategory] ([ID])
+GO
+ALTER TABLE [dbo].[Product] CHECK CONSTRAINT [FK_Product_ProductCategory]
+GO
+
+ALTER TABLE [dbo].[Product] WITH CHECK ADD CONSTRAINT [FK_Product_Suplier] FOREIGN KEY([SuplierID])
+REFERENCES [dbo].[Suplier] ([ID])
+GO
+ALTER TABLE [dbo].[Product] CHECK CONSTRAINT [FK_Product_Suplier]
+GO
+
+ALTER TABLE [dbo].[User] WITH CHECK ADD CONSTRAINT [FK_User_Roles] FOREIGN KEY([RoleID])
+REFERENCES [dbo].[Roles] ([ID])
+GO
+ALTER TABLE [dbo].[User] CHECK CONSTRAINT [FK_User_Roles]
+GO
+
+USE [master]
+GO
+ALTER DATABASE [Obuvi] SET READ_WRITE
+GO
